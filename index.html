@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ห้องเรียนพลศึกษาออนไลน์ ป.6 | Interactive Learning Web App</title>
+  
+  <!-- External CSS Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+  
+  <!-- Custom Premium Theme CSS -->
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center text-neon-cyan fw-bold" href="#" onclick="switchPage('dashboard'); return false;">
+        <i class="bi bi-heart-pulse-fill me-2 fs-3 animate__animated animate__pulse animate__infinite"></i>
+        <span>พละศึกษา ป.6</span>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active cursor-pointer" data-page="dashboard">หน้าหลักแดชบอร์ด</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom cursor-pointer" data-page="game-view">ศูนย์รวมเกม</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom cursor-pointer" data-page="cert-view">รับเกียรติบัตร</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom cursor-pointer" data-page="about-view">คู่มือและข้อมูลวิชา</a>
+          </li>
+        </ul>
+        
+        <!-- Gamification Widget in Nav -->
+        <div class="d-flex align-items-center gap-3 bg-dark bg-opacity-50 px-3 py-2 rounded-3 border border-secondary">
+          <div class="text-end d-none d-sm-block">
+            <div class="user-xp-text small text-neon-cyan fw-bold">0 / 500 XP</div>
+            <div class="progress bg-dark" style="height: 6px; width: 120px;">
+              <div class="progress-bar user-xp-bar bg-neon-cyan" style="width: 0%"></div>
+            </div>
+          </div>
+          <span class="badge bg-neon-yellow text-dark user-level-badge px-3 py-2 fw-bold fs-6">เลเวล 1</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container py-4 my-3">
+
+    <!-- VIEW 1: DASHBOARD (HOME) -->
+    <section id="dashboard" class="animate__animated animate__fadeIn">
+      <!-- Welcome Banner -->
+      <div class="card border-0 bg-dark-card p-4 p-md-5 rounded-4 text-light shadow mb-4">
+        <div class="row align-items-center">
+          <div class="col-md-8">
+            <span class="badge bg-neon-yellow text-dark px-3 py-2 fw-bold mb-3">ยินดีต้อนรับเข้าสู่บทเรียนเชิงโต้ตอบ</span>
+            <h1 class="text-white fw-extrabold display-5">วิชาสุขศึกษาและพลศึกษา ชั้น ป.6</h1>
+            <p class="text-secondary fs-5 mt-2">สนุกสนานไปกับการเคลื่อนไหว การออกกำลังกาย เล่นกีฬาอย่างถูกวิธี และเสริมสร้างสุขอนามัยที่ดีผ่านระบบสะสมคะแนน ปลดล็อกด่าน และมินิเกมการศึกษาอันตื่นเต้น!</p>
+            <div class="mt-4">
+              <button class="btn btn-neon-cyan px-4 py-2 me-2" onclick="switchPage('about-view')">
+                <i class="bi bi-info-circle me-1"></i>ดูแผนหลักสูตร
+              </button>
+              <button class="btn btn-outline-light px-4 py-2" onclick="switchPage('game-view')">
+                <i class="bi bi-controller me-1"></i>เล่นเกมทบทวน
+              </button>
+            </div>
+          </div>
+          <div class="col-md-4 text-center d-none d-md-block">
+            <i class="bi bi-activity text-neon-cyan animate__animated animate__pulse animate__infinite" style="font-size: 8rem; filter: drop-shadow(var(--neon-cyan-glow));"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gamification Panel -->
+      <div class="card border-0 bg-dark-card p-4 rounded-4 text-light shadow mb-4">
+        <h4 class="text-neon-yellow mb-3"><i class="bi bi-trophy-fill me-2"></i>เหรียญรางวัลเกียรติยศของคุณ (Badges)</h4>
+        <div class="row g-2 justify-content-center" id="dashboard-badges-row">
+          <!-- โหลดเหรียญผ่าน JavaScript -->
+        </div>
+      </div>
+
+      <!-- Learning Path Map -->
+      <h3 class="text-neon-cyan fw-bold mb-4 mt-5 text-center"><i class="bi bi-map-fill me-2"></i>เส้นทางการเรียนรู้สุขศึกษาและพลศึกษา</h3>
+      <div class="learning-path" id="learning-map-container">
+        <!-- โหลดแผนที่เรียนรู้ผ่าน JavaScript -->
+      </div>
+    </section>
+
+    <!-- VIEW 2: UNIT DETAIL VIEW -->
+    <section id="unit-view" class="d-none animate__animated animate__fadeIn">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <button class="btn btn-outline-secondary btn-go-dashboard">
+          <i class="bi bi-arrow-left me-2"></i>กลับสู่หน้าแดชบอร์ด
+        </button>
+        <div id="unit-header-title">
+          <!-- โหลดชื่อหน่วยการเรียนรู้ -->
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="card border-0 bg-dark-card rounded-4 shadow overflow-hidden">
+        <div class="card-header bg-secondary bg-opacity-10 border-bottom border-secondary p-0">
+          <ul class="nav nav-tabs nav-fill border-0" id="unitTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active py-3 text-light border-0" id="academic-tab" data-bs-toggle="tab" data-bs-target="#tab-academic-content" type="button" role="tab"><i class="bi bi-book me-1"></i>เนื้อหาหลัก</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link py-3 text-light border-0" id="scenario-tab" data-bs-toggle="tab" data-bs-target="#tab-scenario-content" type="button" role="tab"><i class="bi bi-chat-left-text me-1"></i>สถานการณ์จริง</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link py-3 text-light border-0" id="bloom-tab" data-bs-toggle="tab" data-bs-target="#tab-bloom-content" type="button" role="tab"><i class="bi bi-lightbulb me-1"></i>ประเมิน Bloom</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link py-3 text-light border-0" id="multimedia-tab" data-bs-toggle="tab" data-bs-target="#tab-multimedia-content" type="button" role="tab"><i class="bi bi-play-circle me-1"></i>สื่อมัลติมีเดีย</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link py-3 text-light border-0" id="quiz-tab" data-bs-toggle="tab" data-bs-target="#tab-quiz-content" type="button" role="tab"><i class="bi bi-pencil-square me-1"></i>ทดสอบวัดผล</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link py-3 text-light border-0" id="summary-tab" data-bs-toggle="tab" data-bs-target="#tab-summary-content" type="button" role="tab"><i class="bi bi-check-circle me-1"></i>สรุป</button>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="card-body p-4 tab-content text-light" id="unitTabContent">
+          <!-- แท็บเนื้อหาหลัก -->
+          <div class="tab-pane fade show active lh-lg" id="tab-academic-content" role="tabpanel"></div>
+          
+          <!-- แท็บสถานการณ์ชีวิตจริง -->
+          <div class="tab-pane fade" id="tab-scenario-content" role="tabpanel"></div>
+          
+          <!-- แท็บระดับ Bloom -->
+          <div class="tab-pane fade" id="tab-bloom-content" role="tabpanel"></div>
+          
+          <!-- แท็บมัลติมีเดีย -->
+          <div class="tab-pane fade" id="tab-multimedia-content" role="tabpanel"></div>
+          
+          <!-- แท็บแบบฝึกหัดข้อสอบ -->
+          <div class="tab-pane fade" id="tab-quiz-content" role="tabpanel">
+            <div class="row g-4">
+              <div class="col-md-6" id="pretest-area">
+                <!-- วาดโดย JS -->
+              </div>
+              <div class="col-md-6" id="posttest-area">
+                <!-- วาดโดย JS -->
+              </div>
+            </div>
+          </div>
+          
+          <!-- แท็บสรุปบทเรียน -->
+          <div class="tab-pane fade" id="tab-summary-content" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: GAME CENTER -->
+    <section id="game-view" class="d-none animate__animated animate__fadeIn">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <button class="btn btn-outline-secondary btn-go-dashboard">
+          <i class="bi bi-arrow-left me-2"></i>กลับสู่หน้าแดชบอร์ด
+        </button>
+        <h2 class="text-neon-yellow fw-bold mb-0"><i class="bi bi-controller me-2"></i>ศูนย์การเรียนรู้เชิงเล่น (Game Center)</h2>
+      </div>
+      <div id="active-game-container">
+        <!-- โหลดเกมแบบโต้ตอบหรือปุ่มเลือกเกม -->
+      </div>
+    </section>
+
+    <!-- VIEW 4: CERTIFICATE VIEW -->
+    <section id="cert-view" class="d-none animate__animated animate__fadeIn">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <button class="btn btn-outline-secondary btn-go-dashboard">
+          <i class="bi bi-arrow-left me-2"></i>กลับสู่หน้าแดชบอร์ด
+        </button>
+      </div>
+      <div id="active-cert-container">
+        <!-- โหลดเครื่องมือสร้างและออกเกียรติบัตร -->
+      </div>
+    </section>
+
+    <!-- VIEW 5: DOCUMENTATION & ABOUT -->
+    <section id="about-view" class="d-none animate__animated animate__fadeIn">
+      <div class="card border-0 bg-dark-card p-4 rounded-4 text-light mb-4">
+        <h2 class="text-neon-cyan fw-bold mb-3"><i class="bi bi-journal-album me-2"></i>คู่มือการเผยแพร่โปรเจกต์และข้อมูลระบบการเรียนรู้</h2>
+        <p class="text-secondary">ระบบห้องเรียนพลศึกษาออนไลน์ ป.6 ได้ถูกออกแบบให้แสดงผลได้สมบูรณ์แบบบนคอมพิวเตอร์และมือถือ และสามารถนำไปเผยแพร่ผ่าน GitHub Pages ได้อย่างง่ายดายผ่านขั้นตอน Step-by-Step ด้านล่างนี้</p>
+        
+        <hr class="border-secondary my-4">
+
+        <h4 class="text-neon-yellow mb-3"><i class="bi bi-cloud-arrow-up-fill me-2"></i>คู่มือการ Deploy บน GitHub Pages แบบ Step-by-Step</h4>
+        <ol class="lh-lg">
+          <li>สมัครบัญชีผู้ใช้บน <a href="https://github.com" target="_blank" class="text-neon-cyan">GitHub</a> หากยังไม่มีบัญชี</li>
+          <li>สร้างคลังเก็บโค้ด (Repository) ใหม่ โดยตั้งชื่อ เช่น <code>interactive-pe-grade6</code></li>
+          <li>เลือกตั้งค่าสิทธิ์ให้เป็น **Public** (สาธารณะ)</li>
+          <li>ทำการอัปโหลดไฟล์ทั้งหมดของโปรเจกต์นี้ขึ้นไปยังคลังเก็บโค้ดของคุณ (รวมถึงไฟล์ <code>index.html</code>, โฟลเดอร์ <code>css/</code>, และโฟลเดอร์ <code>js/</code>) โดยสามารถทำผ่านเว็บเบราว์เซอร์ลากวางโดยตรง หรือใช้ Git CLI:
+            <pre class="bg-dark p-3 rounded text-light font-monospace small mt-2">
+git init
+git add .
+git commit -m "First commit of interactive PE Grade 6 website"
+git branch -M main
+git remote add origin https://github.com/USERNAME/interactive-pe-grade6.git
+git push -u origin main</pre>
+          </li>
+          <li>เมื่ออัปโหลดไฟล์เสร็จแล้ว ไปที่หัวข้อ **Settings** (การตั้งค่า) ของคลังเก็บโค้ดบน GitHub</li>
+          <li>เลื่อนแถบเมนูด้านซ้ายลงมาหาเมนู **Pages**</li>
+          <li>ในหัวข้อ **Build and deployment** ให้ตั้งค่าส่วน **Branch** โดยเปลี่ยนค่าจาก *None* เป็น **main** (หรือ branch หลักของคุณ) และรักษาโฟลเดอร์ไว้เป็น <code>/ (root)</code></li>
+          <li>กดปุ่ม **Save**</li>
+          <li>รอประมาณ 1-2 นาที ระบบ GitHub Pages จะสร้างที่อยู่ URL สำหรับเข้าชมเว็บ เช่น <code>https://USERNAME.github.io/interactive-pe-grade6/</code> ให้คุณสามารถแชร์ให้นักเรียนเข้าเรียนได้ทันที!</li>
+        </ol>
+
+        <hr class="border-secondary my-4">
+
+        <h4 class="text-neon-cyan mb-3"><i class="bi bi-diagram-3-fill me-2"></i>แนวทางการพัฒนาต่อยอดในอนาคต (Future Enhancements)</h4>
+        <ul>
+          <li class="mb-2"><strong>ระบบจัดเก็บข้อมูลบนเซิร์ฟเวอร์ฐานข้อมูล (Backend integration):</strong> พัฒนาต่อยอดไปใช้ฐานข้อมูล Firebase หรือ RESTful API เพื่อจัดเก็บประวัติ XP และการส่งกิจกรรมตาม Bloom's Taxonomy ของนักเรียนในฐานข้อมูลกลาง เพื่อให้คุณครูสามารถตรวจสอบคะแนนเก็บและผลงานของเด็กทุกคนในชั้นเรียนได้</li>
+          <li class="mb-2"><strong>การผสานวิดีโอตรวจจับท่าทาง (AI Pose Estimation):</strong> เพิ่มเติมกล้องตรวจจับใบหน้าหรือท่าทางการทำยืดเหยียด (Warm-up) และประเมินผ่านไลบรารี <code>TensorFlow.js / MediaPipe</code> เพื่อเช็คว่านักเรียนทำท่าทางยืดกล้ามเนื้อและยกขาได้สมส่วนและถูกต้องจริงหรือไม่</li>
+          <li class="mb-2"><strong>ระบบการจัดอันดับผู้เรียน (Leaderboard):</strong> เพิ่มตารางคะแนนนักเรียนเพื่อส่งเสริมพฤติกรรมการเล่นเรียนรู้เชิงเกมให้นักเรียนแข่งขันสะสม XP แซงหน้าเพื่อนร่วมชั้นเรียน</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 mt-5 border-top border-secondary bg-dark bg-opacity-70 text-center text-secondary">
+    <div class="container">
+      <p class="mb-1">© 2026 เว็บไซต์การเรียนรู้เชิงโต้ตอบวิชาพลศึกษา ชั้น ป.6 (Interactive Learning PE Website)</p>
+      <p class="small mb-0 text-muted">พัฒนาโดยความร่วมมือระหว่าง ครูพัฒนาหลักสูตร และ นักพัฒนาสื่อดิจิทัลการศึกษา</p>
+    </div>
+  </footer>
+
+  <!-- Script Libraries (Bootstrap 5 Bundle) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JavaScript Project Files -->
+  <script src="js/data.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/cert.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
